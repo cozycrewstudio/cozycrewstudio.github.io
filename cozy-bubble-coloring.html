@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Bubble Coloring · Cozy Crew Studio</title>
+<meta name="description" content="Jogo de colorir calmo e relaxante: leve cada peça à sua cor e revele mais de 1.000 desenhos em pixel art. Grátis na Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cozy Bubble Coloring">
+<meta property="og:description" content="Um jogo de colorir para relaxar. Mais de 1.000 desenhos em pixel art. Grátis na Google Play.">
+<meta property="og:image" content="https://cozycrewstudio.github.io/cbc/destaque.jpg">
+<meta property="og:url" content="https://cozycrewstudio.github.io/cozy-bubble-coloring.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="cbc/icone.png">
+<style>
+  :root { --roxo:#3a1c6e; --lilas:#7b4bd6; --creme:#fffaf3; --rosa:#ffe3f1; --tinta:#2b2b33; --verde:#2fae5f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--tinta); background:var(--creme); line-height:1.55; }
+  a { color:var(--lilas); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header.topo { display:flex; justify-content:space-between; align-items:center; padding:14px 0; font-weight:700; }
+  header.topo a { text-decoration:none; color:var(--roxo); }
+  .idiomas button { border:0; background:none; font:inherit; font-weight:700; color:#8a7fa6; cursor:pointer; padding:4px 6px; border-radius:8px; }
+  .idiomas button.ativo { color:#fff; background:var(--lilas); }
+  .heroi { background: linear-gradient(160deg,#cfe6ff 0%,#f3d9ff 55%,#ffe3f1 100%); border-radius: 28px; padding: 28px 20px; display:grid; grid-template-columns: 1fr; gap: 24px; align-items:center; }
+  .heroi img.icone { width:112px; height:112px; border-radius:26px; box-shadow:0 8px 24px rgba(58,28,110,.25); }
+  h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height:1.1; margin:14px 0 8px; color:var(--roxo); }
+  .heroi p.sub { font-size:1.15rem; margin:0 0 18px; max-width: 30em; }
+  .botao { display:inline-flex; align-items:center; gap:10px; background:var(--verde); color:#fff; text-decoration:none; font-weight:800; font-size:1.1rem; padding:14px 22px; border-radius:999px; box-shadow:0 6px 0 #1f7d43; }
+  .botao:active { transform: translateY(3px); box-shadow:0 3px 0 #1f7d43; }
+  .botao svg { width:22px; height:22px; fill:#fff; }
+  .nota { font-size:.9rem; color:#6a6480; margin-top:12px; }
+  .video { justify-self:center; width:min(300px, 78vw); aspect-ratio: 9/16; border-radius:26px; overflow:hidden; background:#000; box-shadow:0 14px 34px rgba(58,28,110,.3); border:6px solid #fff; }
+  .video video { width:100%; height:100%; display:block; object-fit:cover; }
+  h2 { color:var(--roxo); font-size:1.5rem; margin:44px 0 14px; }
+  .cartoes { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:14px; padding:0; margin:0; list-style:none; }
+  .cartoes li { background:#fff; border-radius:18px; padding:16px 18px; box-shadow:0 2px 10px rgba(58,28,110,.08); }
+  .cartoes b { display:block; color:var(--roxo); margin-bottom:2px; }
+  .telas { display:flex; gap:12px; overflow-x:auto; padding:4px 2px 14px; scroll-snap-type:x mandatory; }
+  .telas img { height:420px; width:auto; border-radius:18px; scroll-snap-align:start; box-shadow:0 4px 14px rgba(58,28,110,.18); }
+  .final { text-align:center; background:var(--rosa); border-radius:28px; padding:32px 16px; margin-top:44px; }
+  footer { text-align:center; font-size:.92rem; color:#6a6480; padding:28px 0 48px; }
+  @media (min-width: 760px) { .heroi { grid-template-columns: 1.2fr .8fr; padding: 44px 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <a href="./">Cozy Crew Studio</a>
+    <div class="idiomas" aria-label="Idioma">
+      <button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="es">ES</button>
+    </div>
+  </header>
+
+  <section class="heroi">
+    <div>
+      <img class="icone" src="cbc/icone.png" alt="Cozy Bubble Coloring">
+      <h1>Cozy Bubble Coloring</h1>
+      <p class="sub" data-t="sub"></p>
+      <a class="botao" href="https://play.google.com/store/apps/details?id=com.cozycrewstudio.bubblecoloring">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>
+        <span data-t="botao"></span>
+      </a>
+      <p class="nota" data-t="nota"></p>
+    </div>
+    <div class="video">
+      <video src="cbc/video.mp4" poster="cbc/video_capa.jpg" controls muted loop playsinline preload="metadata"></video>
+    </div>
+  </section>
+
+  <h2 data-t="h_oque"></h2>
+  <ul class="cartoes">
+    <li><b data-t="c1t"></b><span data-t="c1"></span></li>
+    <li><b data-t="c2t"></b><span data-t="c2"></span></li>
+    <li><b data-t="c3t"></b><span data-t="c3"></span></li>
+    <li><b data-t="c4t"></b><span data-t="c4"></span></li>
+    <li><b data-t="c5t"></b><span data-t="c5"></span></li>
+    <li><b data-t="c6t"></b><span data-t="c6"></span></li>
+  </ul>
+
+  <h2 data-t="h_telas"></h2>
+  <div class="telas">
+    <img src="cbc/1_inicio.jpg" alt="" loading="lazy"><img src="cbc/2_fase.jpg" alt="" loading="lazy"><img src="cbc/3_vitoria.jpg" alt="" loading="lazy"><img src="cbc/4_desafio.jpg" alt="" loading="lazy"><img src="cbc/6_temas.jpg" alt="" loading="lazy"><img src="cbc/7_colecao.jpg" alt="" loading="lazy">
+  </div>
+
+  <section class="final">
+    <h2 style="margin-top:0" data-t="h_final"></h2>
+    <a class="botao" href="https://play.google.com/store/apps/details?id=com.cozycrewstudio.bubblecoloring">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>
+      <span data-t="botao"></span>
+    </a>
+  </section>
+
+  <footer>
+    <span data-t="contato"></span> <a href="mailto:cozycrewstudio@gmail.com">cozycrewstudio@gmail.com</a> ·
+    <a href="privacidade.html" data-t="priv"></a><br>
+    © 2026 Cozy Crew Studio. <span data-t="marca"></span>
+  </footer>
+</div>
+<script>
+const T = {
+ pt:{sub:"Um jogo de colorir calmo e relaxante. Leve cada peça à sua cor e veja o desenho aparecer, sem cronômetro e sem pressa.",
+  botao:"Baixar na Google Play", nota:"Grátis para Android. Contém anúncios e uma compra opcional para removê-los.",
+  h_oque:"O que tem no jogo", c1t:"Mais de 1.000 desenhos", c1:"Pixel art de bichos, comidas, flores, personagens e muito mais.",
+  c2t:"Desafio diário", c2:"Um desenho novo todo dia, com calendário e troféus mensais.",
+  c3t:"8 temas", c3:"Bolhas, Ateliê, Doceria, Praia, Jardim, Sorte, Colmeia e Romântico.",
+  c4t:"Feito para relaxar", c4:"Sons suaves, música tranquila e todo desenho tem solução.",
+  c5t:"Para todo mundo", c5:"Modo daltônico com símbolos, modo escuro e opção de reduzir estímulos.",
+  c6t:"Joga sem internet", c6:"Em português, inglês e espanhol.",
+  h_telas:"Veja o jogo", h_final:"Comece a colorir hoje", contato:"Contato:", priv:"Política de privacidade",
+  marca:"Google Play é uma marca da Google LLC."},
+ en:{sub:"A calm, relaxing coloring game. Move each piece to its color and watch the picture appear, with no timer and no rush.",
+  botao:"Get it on Google Play", nota:"Free for Android. Contains ads and an optional purchase to remove them.",
+  h_oque:"What's in the game", c1t:"Over 1,000 pictures", c1:"Pixel art of animals, food, flowers, characters and much more.",
+  c2t:"Daily challenge", c2:"A new picture every day, with a calendar and monthly trophies.",
+  c3t:"8 themes", c3:"Bubbles, Studio, Sweet Shop, Beach, Garden, Luck, Beehive and Romantic.",
+  c4t:"Made to relax", c4:"Soft sounds, gentle music, and every picture can be solved.",
+  c5t:"For everyone", c5:"Colorblind mode with symbols, dark mode and a reduce stimuli option.",
+  c6t:"Plays offline", c6:"In English, Portuguese and Spanish.",
+  h_telas:"See the game", h_final:"Start coloring today", contato:"Contact:", priv:"Privacy policy",
+  marca:"Google Play is a trademark of Google LLC."},
+ es:{sub:"Un juego para colorear tranquilo y relajante. Lleva cada pieza a su color y mira cómo aparece el dibujo, sin cronómetro y sin prisa.",
+  botao:"Descargar en Google Play", nota:"Gratis para Android. Contiene anuncios y una compra opcional para quitarlos.",
+  h_oque:"Qué tiene el juego", c1t:"Más de 1.000 dibujos", c1:"Pixel art de animales, comidas, flores, personajes y mucho más.",
+  c2t:"Desafío diario", c2:"Un dibujo nuevo cada día, con calendario y trofeos mensuales.",
+  c3t:"8 temas", c3:"Burbujas, Taller, Dulcería, Playa, Jardín, Suerte, Colmena y Romántico.",
+  c4t:"Hecho para relajarte", c4:"Sonidos suaves, música tranquila y todo dibujo tiene solución.",
+  c5t:"Para todos", c5:"Modo daltónico con símbolos, modo oscuro y opción de reducir estímulos.",
+  c6t:"Se juega sin internet", c6:"En español, inglés y portugués.",
+  h_telas:"Mira el juego", h_final:"Empieza a colorear hoy", contato:"Contacto:", priv:"Política de privacidad",
+  marca:"Google Play es una marca de Google LLC."}
+};
+function idioma(l){
+  if(!T[l]) l='pt';
+  document.documentElement.lang = l==='pt'?'pt-BR':l;
+  document.querySelectorAll('[data-t]').forEach(e=>{ e.textContent = T[l][e.dataset.t]; });
+  document.querySelectorAll('.idiomas button').forEach(b=>b.classList.toggle('ativo', b.dataset.l===l));
+  try{ localStorage.setItem('idioma', l); }catch(e){}
+}
+let ini=null; try{ ini=localStorage.getItem('idioma'); }catch(e){}
+if(!ini){ const n=(navigator.language||'pt').slice(0,2).toLowerCase(); ini = T[n]?n:'en'; if(n==='pt') ini='pt'; }
+document.querySelectorAll('.idiomas button').forEach(b=>b.addEventListener('click',()=>idioma(b.dataset.l)));
+idioma(ini);
+</script>
+</body>
+</html>
